@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <iostream>
 #include "matmul.cuh"
 
 void matmul(const float* A, const float* B, float* C, size_t n, unsigned int threads_per_block){
@@ -6,6 +7,7 @@ void matmul(const float* A, const float* B, float* C, size_t n, unsigned int thr
 
     std::size_t totalNumThreads = n*n;
     std::size_t numBlocks = (totalNumThreads + threads_per_block - 1) / ( threads_per_block );
+    std::cout << "Num blocks = " << numBlocks << std::endl;
     matmul_kernel<<<numBlocks, threads_per_block>>>(A, B, C, n);
 }
 
