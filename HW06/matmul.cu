@@ -9,7 +9,17 @@ void matmul(const float* A, const float* B, float* C, size_t n, unsigned int thr
     std::size_t totalNumThreads = n*n;
     std::size_t numBlocks = (totalNumThreads + threads_per_block - 1) / ( threads_per_block );
     std::cout << "Num blocks = " << numBlocks << std::endl;
+
+
     matmul_kernel<<<numBlocks, threads_per_block>>>(A, B, C, n);
+    
+    cudaError_t err = cudaGetLastError();        // did the launch itself fail?
+    if (err != cudaSuccess)
+        fprintf(stderr, "Launch failed: %s\n", cudaGetErrorString(err));
+
+    err = cudaDeviceSynchronize();               // did the kernel fail while running?
+    if (err != cudaSuccess)
+        fprintf(stderr, "Kernel failed: %s\n", cudaGetErrorString(err));
 }
 
 __global__ void matmul_kernel(const float* A, const float* B, float* C, size_t n){
