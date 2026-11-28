@@ -25,7 +25,7 @@ nvcc task1.cu matmul.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std c++17 -
 # and save these results into two files task1_timing.txt and task1_timing.csv
 
 for n in {5..14}; do
-    ms=$(./task1 $((2**n)) 1024 | tail -n 1)
-    echo "2^$n: $ms ms" >> task3_timing.txt
-    echo "2^$n, $ms" >> task3_timing.csv
+    ms=$(./task1 $((2**n)) 512 | tail -n 1)
+    echo "2^$n: $ms ms" >> task1_timing.txt
+    echo "2^$n, $ms" >> task1_timing.csv
 done
