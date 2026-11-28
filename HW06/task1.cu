@@ -113,6 +113,14 @@ int main(int argc, char** argv){
 
     cudaMemcpy(hC, dC, ((n*n) * sizeof(float)), cudaMemcpyDeviceToHost);
 
+    // Print out all elements of the resulting matrix hC as a 2D matrix
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            std::cout << hC[i*n + j] << " ";
+        }
+        std::cout << std::endl;
+    }
+
     // Print out the last element of the array and the time it took to run the kernel
     std::cout << hC[n*n-1] << std::endl;
     std::cout << ms << std::endl; 
