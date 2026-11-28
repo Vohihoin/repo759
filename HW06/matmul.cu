@@ -11,8 +11,11 @@ void matmul(const float* A, const float* B, float* C, size_t n, unsigned int thr
     std::cout << "Num blocks = " << numBlocks << std::endl;
 
 
+    dim3 gridDim3(numBlocks, 1, 1);
+    dim3 blockDim3(static_cast<unsigned int>(threads_per_block), 1, 1);
+
     matmul_kernel<<<numBlocks, threads_per_block>>>(A, B, C, n);
-    
+
     cudaError_t err = cudaGetLastError();        // did the launch itself fail?
     if (err != cudaSuccess)
         fprintf(stderr, "Launch failed: %s\n", cudaGetErrorString(err));

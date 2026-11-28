@@ -63,7 +63,7 @@ __host__ void stencil(const float* image,
 
     // We will partition the shared memory into
     // image_elements_needed, mask_elements_needed and output elements
-    std::size_t total_shared_memory_needed = image_elements_needed + mask_elements_needed + num_output_elements;
+    std::size_t total_shared_memory_needed = (image_elements_needed + mask_elements_needed + num_output_elements) * sizeof(float);
 
     std::size_t numBlocks = (n + threads_per_block - 1) / threads_per_block;
 
