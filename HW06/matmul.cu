@@ -13,6 +13,7 @@ void matmul(const float* A, const float* B, float* C, size_t n, unsigned int thr
 
 __global__ void matmul_kernel(const float* A, const float* B, float* C, size_t n){
     std::size_t globalIdx = (blockDim.x * blockIdx.x) + threadIdx.x;
+    printf("Global thread index = %zu\n", globalIdx);
 
     // Since matrices are nxn, check boundary conditions
     if (globalIdx >= n*n) return;

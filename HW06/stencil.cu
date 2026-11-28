@@ -24,7 +24,15 @@ __global__ void stencil_kernel(const float* image, const float* mask, float* out
     // This means that we need only two rounds of loading to load
     // image_element_needed = threads_per_block + 2*R elements
 
-    
+    std::size_t image_start_index = blockIdx.x * blockDim.x - R;
+    std::size_t num_image_elements_needed = threads_per_block + 2*R;
+    std::size_t image_end_index = image_start_index + num_image_elements_needed - 1;
+
+    for (std::size_t i = 0; i < num_image_elements_needed; i++){
+        image_elements_needed[i] = image[image_start_index + i];
+    }
+
+    __syncthreads();
 
 }
 
