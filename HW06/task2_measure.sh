@@ -23,7 +23,7 @@ nvcc task2.cu stencil.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std c++17 
 
 # parameters (no spaces around = in shell assignments)
 R=128
-threads_per_block=1024
+threads_per_block=512
 min_exp=10
 max_exp=29
 
