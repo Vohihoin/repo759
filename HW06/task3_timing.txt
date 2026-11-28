@@ -1,0 +1,20 @@
+2^5: Usage: ./task1 <n> <threads_per_block> ms
+2^6: Usage: ./task1 <n> <threads_per_block> ms
+2^7: Usage: ./task1 <n> <threads_per_block> ms
+2^8: Usage: ./task1 <n> <threads_per_block> ms
+2^9: Usage: ./task1 <n> <threads_per_block> ms
+2^10: Usage: ./task1 <n> <threads_per_block> ms
+2^11: Usage: ./task1 <n> <threads_per_block> ms
+2^12: Usage: ./task1 <n> <threads_per_block> ms
+2^13: Usage: ./task1 <n> <threads_per_block> ms
+2^14: Usage: ./task1 <n> <threads_per_block> ms
+2^5: 1.70598 ms
+2^6: 1.07008 ms
+2^7: 1.2585 ms
+2^8: 1.07136 ms
+2^9: 1.22294 ms
+2^10: 4.08819 ms
+2^11: 25.3145 ms
+2^12: 294.611 ms
+2^13: 2685.55 ms
+2^14: 23313.1 ms

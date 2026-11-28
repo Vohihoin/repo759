@@ -30,11 +30,11 @@ int main(int argc, char** argv){
     std::uniform_real_distribution<float> distribution(-1.0f, 1.0f);
 
 
-    for (int i = 0; i < n*n; i++) {
+    for (std::size_t i = 0; i < n*n; i++) {
         hA[i] = distribution(generator);
     }
 
-    for (int i = 0; i < n*n; i++) {
+    for (std::size_t i = 0; i < n*n; i++) {
         hB[i] = distribution(generator);
     }
 
