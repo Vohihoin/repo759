@@ -1,3 +1,4 @@
+#include <cstddef>
 #include <cstdio>
 #include <iostream>
 #include "matmul.cuh"
@@ -13,21 +14,23 @@ void matmul(const float* A, const float* B, float* C, size_t n, unsigned int thr
 
 __global__ void matmul_kernel(const float* A, const float* B, float* C, size_t n){
     std::size_t globalIdx = (blockDim.x * blockIdx.x) + threadIdx.x;
-    printf("Global thread index = %zu\n", globalIdx);
+    printf("Global thread index = %i\n", globalIdx);
 
     // Since matrices are nxn, check boundary conditions
     if (globalIdx >= n*n) return;
 
     // Since stored in row major order and matrices are nxn
     std::size_t xx = globalIdx / n;
-    std::size_t yy = globalIdx % n;
+    std::size_t yy = globalIdx - (xx * n);
+
+    printf("C[%i][%i] = \n", xx, yy);
 
     float result = 0.0f;
     for (std::size_t k = 0; k < n; k++){
         result += A[xx*n + k] * B[k*n + yy]; // A[xx][k] * B[k][yy];
     }
 
-    printf("C[%zu][%zu] = %f\n", xx, yy, result);
+    
 
-    C[xx*n + yy] = result;
+    C[globalIdx] = result;
 }

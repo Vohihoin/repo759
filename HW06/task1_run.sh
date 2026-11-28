@@ -6,7 +6,7 @@
 #SBATCH --error=Task1Run.err
 #SBATCH --output=Task1Run.out
 #SBATCH --mem=16G
-#SBATCH --time=0-00:01:00
+#SBATCH --time=0-00:00:30
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=1
 #SBATCH --gres=gpu:1
