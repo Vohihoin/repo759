@@ -23,7 +23,7 @@ __global__ void stencil_kernel(const float* image, const float* mask, float* out
     
     image_elements_needed[localIdx] = (image_start_index + static_cast<int>(localIdx) < 0 || image_start_index + static_cast<int>(localIdx) >= n) ? 1.0f : image[image_start_index + static_cast<int>(localIdx)];
     if (localIdx + threads_per_block < num_image_elements_needed) {
-        image_elements_needed[localIdx + threads_per_block] = (image_start_index + static_cast<int>(localIdx) + threads_per_block < 0 || image_start_index + static_cast<int>(localIdx) + threads_per_block >= n) ? 1.0f : image[image_start_index + static_cast<int>(localIdx) + threads_per_block];
+        image_elements_needed[localIdx + threads_per_block] = (image_start_index + static_cast<int>(localIdx) + static_cast<int>(threads_per_block) < 0 || image_start_index + static_cast<int>(localIdx) + static_cast<int>(threads_per_block) >= n) ? 1.0f : image[image_start_index + static_cast<int>(localIdx) + threads_per_block];
     }
     
     __syncthreads();
