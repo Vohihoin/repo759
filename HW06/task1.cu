@@ -13,6 +13,7 @@ int main(int argc, char** argv){
 
     if (argc < 3){
         std::cout << "Usage: " << argv[0] << " <n> <threads_per_block>" << std::endl;
+	return 1;
     }
 
     #ifdef BASE_TEST
