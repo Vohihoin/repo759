@@ -14,6 +14,8 @@ void matmul(const float* A, const float* B, float* C, size_t n, unsigned int thr
     dim3 gridDim3(numBlocks, 1, 1);
     dim3 blockDim3(static_cast<unsigned int>(threads_per_block), 1, 1);
 
+    std::cout << "Count of threads " << static_cast<unsigned int>(threads_per_block) << std::endl;
+
     matmul_kernel<<<numBlocks, threads_per_block>>>(A, B, C, n);
 
     cudaError_t err = cudaGetLastError();        // did the launch itself fail?
@@ -36,14 +38,12 @@ __global__ void matmul_kernel(const float* A, const float* B, float* C, size_t n
     std::size_t xx = globalIdx / n;
     std::size_t yy = globalIdx - (xx * n);
 
-    printf("C[%i][%i] = \n", xx, yy);
+    printf("C[%zu][%zu] = \n", xx, yy);
 
     float result = 0.0f;
     for (std::size_t k = 0; k < n; k++){
         result += A[xx*n + k] * B[k*n + yy]; // A[xx][k] * B[k][yy];
     }
-
-    
 
     C[globalIdx] = result;
 }
