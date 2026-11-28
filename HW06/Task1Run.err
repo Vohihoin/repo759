@@ -1,0 +1,26 @@
+task1.cu: In function ‘int main(int, char**)’:
+task1.cu:53:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   53 |     for (int i = 0; i < n; i++) {
+      |                 ~~^~~
+task1.cu:54:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   54 |         for (int j = 0; j < n; j++) {
+      |                 ~~^~~
+task1.cu:68:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   68 |     for (int i = 0; i < n; i++) {
+      |                 ~~^~~
+task1.cu:69:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+   69 |         for (int j = 0; j < n; j++) {
+      |                 ~~^~~
+task1.cu:137:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  137 |     for (int i = 0; i < n; i++) {
+      |                 ~~^~~
+task1.cu:138:19: warning: comparison of integer expressions of different signedness: ‘int’ and ‘std::size_t’ {aka ‘long unsigned int’} [-Wsign-compare]
+  138 |         for (int j = 0; j < n; j++) {
+      |                 ~~^~~
+matmul.cu(32): warning #181-D: argument is incompatible with corresponding format string conversion (expected type "int" but argument has type "unsigned long")
+      printf("Global thread index = %i\n", globalIdx);
+                                           ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+Launch failed: invalid argument

@@ -1,0 +1,33 @@
+Number of elements = 3
+Threads per block = 9
+1 2 3 
+4 5 6 
+7 8 9 
+1 2 3 
+4 5 6 
+7 8 9 
+Num blocks = 1
+Count of threads 9
+Global thread index = 0
+Global thread index = 1
+Global thread index = 2
+Global thread index = 3
+Global thread index = 4
+Global thread index = 5
+Global thread index = 6
+Global thread index = 7
+Global thread index = 8
+C[0][0] = 
+C[0][1] = 
+C[0][2] = 
+C[1][0] = 
+C[1][1] = 
+C[1][2] = 
+C[2][0] = 
+C[2][1] = 
+C[2][2] = 
+0 0 0 
+0 0 0 
+0 0 0 
+0
+40.2596
