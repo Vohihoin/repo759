@@ -21,9 +21,9 @@ __global__ void stencil_kernel(const float* image, const float* mask, float* out
     int image_start_index = blockIdx.x * blockDim.x - R;
     std::size_t num_image_elements_needed = threads_per_block + 2*R;
     
-    image_elements_needed[localIdx] = (image_start_index + localIdx < 0 || image_start_index + localIdx >= n) ? 1.0f : image[image_start_index + localIdx];
+    image_elements_needed[localIdx] = (image_start_index + static_cast<int>(localIdx) < 0 || image_start_index + static_cast<int>(localIdx) >= n) ? 1.0f : image[image_start_index + static_cast<int>(localIdx)];
     if (localIdx + threads_per_block < num_image_elements_needed) {
-        image_elements_needed[localIdx + threads_per_block] = (image_start_index + localIdx + threads_per_block < 0 || image_start_index + localIdx + threads_per_block >= n) ? 1.0f : image[image_start_index + localIdx + threads_per_block];
+        image_elements_needed[localIdx + threads_per_block] = (image_start_index + static_cast<int>(localIdx) + threads_per_block < 0 || image_start_index + static_cast<int>(localIdx) + threads_per_block >= n) ? 1.0f : image[image_start_index + static_cast<int>(localIdx) + threads_per_block];
     }
     
     __syncthreads();

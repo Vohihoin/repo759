@@ -32,7 +32,7 @@ int main(int argc, char** argv){
         image[i] = distribution(generator);
     }
 
-    for (int i = 0; i < 2*R + 1; i++) {
+    for (unsigned int i = 0; i < 2*R + 1; i++) {
         mask[i] = distribution(generator);
     }
 
