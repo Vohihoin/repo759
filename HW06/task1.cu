@@ -87,21 +87,21 @@ int main(int argc, char** argv){
     // Transfer the arrays over to be device arrays
     float *dA, *dB, *dC;
 
-    cudaError_t err = cudaMalloc(&dA, n*n);
+    cudaError_t err = cudaMalloc(&dA, n*n*sizeof(float));
     if (err != cudaSuccess)
     {
         std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
         return 1;
     }
 
-    err = cudaMalloc(&dB, n*n);
+    err = cudaMalloc(&dB, n*n*sizeof(float));
     if (err != cudaSuccess)
     {
         std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
         return 1;
     }
 
-    err = cudaMalloc(&dC, n*n);
+    err = cudaMalloc(&dC, n*n*sizeof(float));
     if (err != cudaSuccess)
     {
         std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
