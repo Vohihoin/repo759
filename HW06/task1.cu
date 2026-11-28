@@ -91,10 +91,6 @@ int main(int argc, char** argv){
     cudaMemcpy(dA, hA, ((n*n) * sizeof(float)), cudaMemcpyHostToDevice);
     cudaMemcpy(dB, hB, ((n*n) * sizeof(float)), cudaMemcpyHostToDevice);
 
-    matmul(dA, dB, dC, n, threads_per_block);
-
-    cudaMemcpy(hC, dC, ((n*n) * sizeof(float)), cudaMemcpyDeviceToHost);
-
     // create the cuda events for timing
     cudaEvent_t start;
     cudaEvent_t stop;
@@ -114,7 +110,8 @@ int main(int argc, char** argv){
     // Get the elapsed time in milliseconds
     float ms;
     cudaEventElapsedTime(&ms, start, stop);
-    
+
+    cudaMemcpy(hC, dC, ((n*n) * sizeof(float)), cudaMemcpyDeviceToHost);
 
     // Print out the last element of the array and the time it took to run the kernel
     std::cout << hC[n*n-1] << std::endl;
