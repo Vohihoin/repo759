@@ -18,9 +18,8 @@ __global__ void stencil_kernel(const float* image, const float* mask, float* out
     // Using assumption that threads_per_block >= 2 * R + 1
     // This means that we need only two rounds of loading to load all the required image elements into shared memory
 
-    std::size_t image_start_index = blockIdx.x * blockDim.x - R;
+    int image_start_index = blockIdx.x * blockDim.x - R;
     std::size_t num_image_elements_needed = threads_per_block + 2*R;
-    std::size_t image_end_index = image_start_index + num_image_elements_needed - 1;
     
     image_elements_needed[localIdx] = (image_start_index + localIdx < 0 || image_start_index + localIdx >= n) ? 1.0f : image[image_start_index + localIdx];
     if (localIdx + threads_per_block < num_image_elements_needed) {

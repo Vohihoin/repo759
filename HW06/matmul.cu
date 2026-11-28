@@ -38,7 +38,7 @@ __global__ void matmul_kernel(const float* A, const float* B, float* C, size_t n
     std::size_t xx = globalIdx / n;
     std::size_t yy = globalIdx - (xx * n);
 
-    printf("C[%zu][%zu] = \n", xx, yy);
+    printf("C[%llu][%llu] = \n", (unsigned long long)xx, (unsigned long long)yy);
 
     float result = 0.0f;
     for (std::size_t k = 0; k < n; k++){
