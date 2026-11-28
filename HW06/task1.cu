@@ -1,4 +1,4 @@
-#include <matmul.cuh>
+#include "matmul.cuh"
 #include <iostream>
 
 int main(int argc, char** argv){

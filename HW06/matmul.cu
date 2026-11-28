@@ -1,8 +1,8 @@
-#include <matmul.cuh>
+#include "matmul.cuh"
 
 void matmul(const float* A, const float* B, float* C, size_t n, unsigned int threads_per_block){
     // 1D configuration
-    
+
     std::size_t totalNumThreads = n*n;
     std::size_t numBlocks = (totalNumThreads + threads_per_block - 1) / ( threads_per_block );
     matmul_kernel<<<numBlocks, threads_per_block>>>(A, B, C, n);
