@@ -49,12 +49,28 @@ int main(int argc, char** argv){
         7, 8, 9,
     };
 
+    // Print out the matrix hA for verification
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            std::cout << hA[i*n + j] << " ";
+        }
+        std::cout << std::endl;
+    }
+
     delete[] hB;
     hB = new float[n*n]{
         1, 2, 3,
         4, 5, 6,
         7, 8, 9,
     };
+
+    // Print out the matrix hB for verification
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++) {
+            std::cout << hB[i*n + j] << " ";
+        }
+        std::cout << std::endl;
+    }
 
     #else 
 

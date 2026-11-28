@@ -1,4 +1,5 @@
 #include "stencil.cuh"
+#include <cstdio>
 
 __global__ void stencil_kernel(const float* image, const float* mask, float* output, unsigned int n, unsigned int R){
 
@@ -46,7 +47,10 @@ __global__ void stencil_kernel(const float* image, const float* mask, float* out
         output_array[localIdx] += local_mask[i] * image_elements_needed[localIdx + i];
     }
 
-    output[globalIdx] = output_array[localIdx];
+    if (globalIdx < n){
+        output[globalIdx] = output_array[localIdx];
+    }
+    
 }
 
 __host__ void stencil(const float* image,
@@ -68,5 +72,12 @@ __host__ void stencil(const float* image,
     std::size_t numBlocks = (n + threads_per_block - 1) / threads_per_block;
 
     stencil_kernel<<<numBlocks, threads_per_block, total_shared_memory_needed>>>(image, mask, output, n, R);
+
+    cudaError_t err = cudaGetLastError();
+    if (err != cudaSuccess)
+        fprintf(stderr, "Launch failed: %s\n", cudaGetErrorString(err));
+    err = cudaDeviceSynchronize();
+    if (err != cudaSuccess)
+        fprintf(stderr, "Kernel failed: %s\n", cudaGetErrorString(err));
 
 }
