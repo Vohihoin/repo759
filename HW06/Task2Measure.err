@@ -1,0 +1,12 @@
+stencil.cu(26): warning #186-D: pointless comparison of unsigned integer with zero
+          image_elements_needed[localIdx + threads_per_block] = (image_start_index + static_cast<int>(localIdx) + threads_per_block < 0 || image_start_index + static_cast<int>(localIdx) + threads_per_block >= n) ? 1.0f : image[image_start_index + static_cast<int>(localIdx) + threads_per_block];
+                                                                                                                                    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+stencil.cu(26): warning #186-D: pointless comparison of unsigned integer with zero
+          image_elements_needed[localIdx + threads_per_block] = (image_start_index + static_cast<int>(localIdx) + threads_per_block < 0 || image_start_index + static_cast<int>(localIdx) + threads_per_block >= n) ? 1.0f : image[image_start_index + static_cast<int>(localIdx) + threads_per_block];
+                                                                                                                                    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
