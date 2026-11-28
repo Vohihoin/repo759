@@ -1,3 +1,4 @@
+#include <cstdio>
 #include "matmul.cuh"
 
 void matmul(const float* A, const float* B, float* C, size_t n, unsigned int threads_per_block){
@@ -22,6 +23,8 @@ __global__ void matmul_kernel(const float* A, const float* B, float* C, size_t n
     for (std::size_t k = 0; k < n; k++){
         result += A[xx*n + k] * B[k*n + yy]; // A[xx][k] * B[k][yy];
     }
+
+    printf("C[%zu][%zu] = %f\n", xx, yy, result);
 
     C[xx*n + yy] = result;
 }
