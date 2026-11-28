@@ -23,6 +23,7 @@ int main(int argc, char** argv){
 
     unsigned int threads_per_block = atoi(argv[2]);
 
+    std::cout << "Number of elements = " << n << std::endl;
     std::cout << "Threads per block = " << threads_per_block << std::endl;
 
     float* hA = new float[n*n];
