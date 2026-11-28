@@ -1,4 +1,4 @@
-#include <stencil.cuh>
+#include "stencil.cuh"
 #include <random>
 #include <iostream>
 #include <cstdlib>
