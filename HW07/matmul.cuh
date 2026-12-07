@@ -3,6 +3,8 @@
 #ifndef MATMUL_CUH
 #define MATMUL_CUH
 
+#define TILE_WIDTH 32
+
 // You should implement Tiled Matrix Multiplication discussed in class
 // Computes the matrix product C = AB by making 'one' call to 'matmul_kernel'.
 // A, B, and C are row-major representations of nxn matrices in managed memory.
