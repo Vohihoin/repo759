@@ -9,11 +9,11 @@ int main() {
     constexpr unsigned int n = 100;
     constexpr unsigned int block_dim = 32;
     const std::size_t elements = static_cast<std::size_t>(n) * n;
-    const std::size_t bytes = elements * sizeof(float);
+    const std::size_t bytes = elements * sizeof(double);
 
-    float* A = nullptr;
-    float* B = nullptr;
-    float* C = nullptr;
+    double* A = nullptr;
+    double* B = nullptr;
+    double* C = nullptr;
 
     cudaError_t error = cudaMallocManaged(reinterpret_cast<void**>(&A), bytes);
     if (error == cudaSuccess) {
@@ -39,7 +39,7 @@ int main() {
         }
     }
 
-    matmul_2(A, B, C, n, block_dim);
+    matmul_3(A, B, C, n, block_dim);
     error = cudaGetLastError();
     if (error == cudaSuccess) {
         error = cudaDeviceSynchronize();
