@@ -1,0 +1,10 @@
+n=2^5: int=0.960512 ms, float=0.090016 ms, double=0.065536 ms
+n=2^6: int=1.0105 ms, float=0.108544 ms, double=0.129024 ms
+n=2^7: int=1.27693 ms, float=0.236384 ms, double=0.320512 ms
+n=2^8: int=1.41824 ms, float=0.495616 ms, double=0.883648 ms
+n=2^9: int=2.05894 ms, float=1.1223 ms, double=2.24154 ms
+n=2^10: int=6.33242 ms, float=5.19562 ms, double=11.1677 ms
+n=2^11: int=30.516 ms, float=28.615 ms, double=69.9771 ms
+n=2^12: int=183.194 ms, float=179.908 ms, double=414.688 ms
+n=2^13: int=1248.58 ms, float=1218.22 ms, double=3163.74 ms
+n=2^14: int=9732.08 ms, float=9815.82 ms, double=25095.5 ms
