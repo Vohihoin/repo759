@@ -1,6 +1,7 @@
 #include <cuda_runtime.h>
 #include <cstddef>
 #include <iostream>
+#include <iomanip>
 
 #include "matmul.cuh"
 
@@ -67,7 +68,7 @@ int main() {
 
 	for (unsigned int row = 0; row < n; ++row) {
 		for (unsigned int col = 0; col < n; ++col) {
-			std::cout << C[static_cast<std::size_t>(row) * n + col] << ' ';
+			std::cout << std::fixed << std::setprecision(3) << C[static_cast<std::size_t>(row) * n + col] << ' ';
 		}
 		std::cout << '\n';
 	}
