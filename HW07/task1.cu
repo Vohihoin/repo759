@@ -32,8 +32,8 @@ int main() {
     for (unsigned int row = 0; row < n; ++row) {
         for (unsigned int col = 0; col < n; ++col) {
             const std::size_t index = static_cast<std::size_t>(row) * n + col;
-            A[index] = row == col ? 1 : 0;
-            B[index] = row == col ? 1 : 0;
+            A[index] = 1;
+            B[index] = 1;
             C[index] = 0;
         }
     }
@@ -43,6 +43,7 @@ int main() {
     if (error == cudaSuccess) {
         error = cudaDeviceSynchronize();
     }
+
     if (error != cudaSuccess) {
         std::cerr << "Matrix multiplication failed: " << cudaGetErrorString(error) << '\n';
         cudaFree(A);
@@ -53,7 +54,7 @@ int main() {
 
     for (unsigned int row = 0; row < n; ++row) {
         for (unsigned int col = 0; col < n; ++col) {
-            const int expected = row == col ? 1 : 0;
+            const int expected = 100;
             if (C[static_cast<std::size_t>(row) * n + col] != expected) {
                 std::cerr << "Matrix multiplication produced an incorrect result\n";
                 cudaFree(A);
