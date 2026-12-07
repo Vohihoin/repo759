@@ -8,11 +8,11 @@ int main() {
     constexpr unsigned int n = 100;
     constexpr unsigned int block_dim = 32;
     const std::size_t elements = static_cast<std::size_t>(n) * n;
-    const std::size_t bytes = elements * sizeof(int);
+    const std::size_t bytes = elements * sizeof(float);
 
-    int* A = nullptr;
-    int* B = nullptr;
-    int* C = nullptr;
+    float* A = nullptr;
+    float* B = nullptr;
+    float* C = nullptr;
 
     cudaError_t error = cudaMallocManaged(reinterpret_cast<void**>(&A), bytes);
     if (error == cudaSuccess) {
@@ -38,7 +38,7 @@ int main() {
         }
     }
 
-    matmul_1(A, B, C, n, block_dim);
+    matmul_2(A, B, C, n, block_dim);
     error = cudaGetLastError();
     if (error == cudaSuccess) {
         error = cudaDeviceSynchronize();
@@ -54,7 +54,7 @@ int main() {
 
     for (unsigned int row = 0; row < n; ++row) {
         for (unsigned int col = 0; col < n; ++col) {
-            const int expected = 100;
+            const int expected = 100.f;
             if (C[static_cast<std::size_t>(row) * n + col] != expected) {
                 std::cerr << "Matrix multiplication produced an incorrect result\n";
                 cudaFree(A);
