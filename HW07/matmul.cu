@@ -1,5 +1,8 @@
 #include "matmul.cuh"
 
+__global__ void matmul_kernel_1(const int* A, const int* B, int* C, int N, unsigned int block_dim);
+__global__ void matmul_kernel_2(const float* A, const float* B, float* C, int N, unsigned int block_dim);
+__global__ void matmul_kernel_3(const double* A, const double* B, double* C, int N, unsigned int block_dim);
 
 /**
  * @brief Host function to perform matrix multiplication for int type
