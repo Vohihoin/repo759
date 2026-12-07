@@ -64,6 +64,13 @@ int main() {
         }
     }
 
+	for (unsigned int row = 0; row < n; ++row) {
+		for (unsigned int col = 0; col < n; ++col) {
+			std::cout << C[static_cast<std::size_t>(row) * n + col] << ' ';
+		}
+		std::cout << '\n';
+	}
+
     std::cout << "A and B are 100x100 identity matrices; C = A * B is the identity matrix.\n";
     cudaFree(A);
     cudaFree(B);
