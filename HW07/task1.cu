@@ -1,3 +1,4 @@
+#include <random>
 #include <cuda_runtime.h>
 #include <cstddef>
 #include <iostream>
@@ -5,77 +6,187 @@
 
 #include "matmul.cuh"
 
-int main() {
-    constexpr unsigned int n = 100;
-    constexpr unsigned int block_dim = 32;
-    const std::size_t elements = static_cast<std::size_t>(n) * n;
-    const std::size_t bytes = elements * sizeof(double);
+int main(int argc, char** argv) {
 
-    double* A = nullptr;
-    double* B = nullptr;
-    double* C = nullptr;
+    if (argc < 3){
+        std::cout << "Usage: " << argv[0] << " <n> <block_dim>" << std::endl;
+	    return 1;
+    }
 
-    cudaError_t error = cudaMallocManaged(reinterpret_cast<void**>(&A), bytes);
-    if (error == cudaSuccess) {
-        error = cudaMallocManaged(reinterpret_cast<void**>(&B), bytes);
-    }
-    if (error == cudaSuccess) {
-        error = cudaMallocManaged(reinterpret_cast<void**>(&C), bytes);
-    }
-    if (error != cudaSuccess) {
-        std::cerr << "Failed to allocate matrices: " << cudaGetErrorString(error) << '\n';
-        cudaFree(A);
-        cudaFree(B);
-        cudaFree(C);
+    unsigned int n = atoi(argv[1]);
+    unsigned int block_dim = atoi(argv[2]);
+
+    int* A_int;
+    int* B_int;
+    int* C_int;
+
+    float* A_float;
+    float* B_float;
+    float* C_float;
+
+    double* A_double;
+    double* B_double;
+    double* C_double;
+
+    cudaError_t err = cudaMallocManaged(&A_int, n*n*sizeof(int));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
         return 1;
     }
 
-    for (unsigned int row = 0; row < n; ++row) {
-        for (unsigned int col = 0; col < n; ++col) {
-            const std::size_t index = static_cast<std::size_t>(row) * n + col;
-            A[index] = 1;
-            B[index] = 1;
-            C[index] = 0;
-        }
-    }
-
-    matmul_3(A, B, C, n, block_dim);
-    error = cudaGetLastError();
-    if (error == cudaSuccess) {
-        error = cudaDeviceSynchronize();
-    }
-
-    if (error != cudaSuccess) {
-        std::cerr << "Matrix multiplication failed: " << cudaGetErrorString(error) << '\n';
-        cudaFree(A);
-        cudaFree(B);
-        cudaFree(C);
+    err = cudaMallocManaged(&B_int, n*n*sizeof(int));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
         return 1;
     }
 
-    for (unsigned int row = 0; row < n; ++row) {
-        for (unsigned int col = 0; col < n; ++col) {
-            const int expected = 100.f;
-            if (C[static_cast<std::size_t>(row) * n + col] != expected) {
-                std::cerr << "Matrix multiplication produced an incorrect result\n";
-                cudaFree(A);
-                cudaFree(B);
-                cudaFree(C);
-                return 1;
-            }
-        }
+    err = cudaMallocManaged(&C_int, n*n*sizeof(int));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
+        return 1;
     }
 
-	for (unsigned int row = 0; row < n; ++row) {
-		for (unsigned int col = 0; col < n; ++col) {
-			std::cout << std::fixed << std::setprecision(3) << C[static_cast<std::size_t>(row) * n + col] << ' ';
-		}
-		std::cout << '\n';
-	}
+    err = cudaMallocManaged(&A_float, n*n*sizeof(float));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
+        return 1;
+    }
 
-    std::cout << "A and B are 100x100 identity matrices; C = A * B is the identity matrix.\n";
-    cudaFree(A);
-    cudaFree(B);
-    cudaFree(C);
-    return 0;
+    err = cudaMallocManaged(&B_float, n*n*sizeof(float));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
+        return 1;
+    }
+
+    err = cudaMallocManaged(&C_float, n*n*sizeof(float));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
+        return 1;
+    }
+
+    err = cudaMallocManaged(&A_double, n*n*sizeof(double));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
+        return 1;
+    }
+
+    err = cudaMallocManaged(&B_double, n*n*sizeof(double));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
+        return 1;
+    }
+
+    err = cudaMallocManaged(&C_double, n*n*sizeof(double));
+    if (err != cudaSuccess)
+    {
+        std::cout << "Error allocating memory: " << cudaGetErrorString(err) << std::endl;
+        return 1;
+    }
+
+    // Fill the arrays with random values
+    // create a random number generator
+    std::random_device rd;
+    std::mt19937 generator(rd()); // creates a Mersenne Twister random number generator
+
+
+    // matrix multiplication
+    std::uniform_int_distribution<int> distribution_int(-10, 10);
+    std::uniform_real_distribution<float> distribution_float(-1.0f, 1.0f);
+    std::uniform_real_distribution<double> distribution_double(-1.0, 1.0);
+
+    for (std::size_t i = 0; i < n*n; i++) {
+        A_int[i] = distribution_int(generator);
+    }
+
+    for (std::size_t i = 0; i < n*n; i++) {
+        B_int[i] = distribution_int(generator);
+    }
+
+    for (std::size_t i = 0; i < n*n; i++) {
+        A_float[i] = distribution_float(generator);
+    }
+
+    for (std::size_t i = 0; i < n*n; i++) {
+        B_float[i] = distribution_float(generator);
+    }
+
+    for (std::size_t i = 0; i < n*n; i++) {
+        A_double[i] = distribution_double(generator);
+    }
+
+    for (std::size_t i = 0; i < n*n; i++) {
+        B_double[i] = distribution_double(generator);
+    }
+
+    // create the cuda events for timing
+    cudaEvent_t start;
+    cudaEvent_t stop;
+    cudaEventCreate(&start);
+    cudaEventCreate(&stop);
+
+    cudaEventRecord(start);
+    // Launch the kernel through matmul1 function
+    matmul_1(A_int, B_int, C_int, n, block_dim);
+    cudaEventRecord(stop);
+    
+    // Wait for the kernel to synchronize
+    cudaEventSynchronize(stop);
+
+    // Get the elapsed time in milliseconds
+    float ms;
+    cudaEventElapsedTime(&ms, start, stop);
+
+    // Print out the last element of the int array and the time it took to run the kernel
+    std::cout << C_int[n*n-1] << std::endl;
+    std::cout << ms << std::endl; 
+
+    cudaEventRecord(start);
+    // Launch the kernel through matmul1 function
+    matmul_2(A_float, B_float, C_float, n, block_dim);
+    cudaEventRecord(stop);
+    
+    // Wait for the kernel to synchronize
+    cudaEventSynchronize(stop);
+
+    // Get the elapsed time in milliseconds
+    cudaEventElapsedTime(&ms, start, stop);
+
+    // Print out the last element of the array and the time it took to run the kernel
+    std::cout << C_float[n*n-1] << std::endl;
+    std::cout << ms << std::endl; 
+
+    cudaEventRecord(start);
+    // Launch the kernel through matmul1 function
+    matmul_3(A_double, B_double, C_double, n, block_dim);
+    cudaEventRecord(stop);
+    
+    // Wait for the kernel to synchronize
+    cudaEventSynchronize(stop);
+
+    // Get the elapsed time in milliseconds
+    cudaEventElapsedTime(&ms, start, stop);
+
+    // Print out the last element of the array and the time it took to run the kernel
+    std::cout << C_double[n*n-1] << std::endl;
+    std::cout << ms << std::endl; 
+
+    cudaFree(A_int);
+    cudaFree(B_int);
+    cudaFree(C_int);
+
+    cudaFree(A_float);
+    cudaFree(B_float);
+    cudaFree(C_float);
+
+    cudaFree(A_double);
+    cudaFree(B_double);
+    cudaFree(C_double);
 }
