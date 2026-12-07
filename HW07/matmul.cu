@@ -63,10 +63,10 @@ __global__ void matmul_kernel_1(const int* A, const int* B, int* C, int N, unsig
         
         int Csub = 0;
 
-        extern __shared__ int tiles[];
+        extern __shared__ char tiles[];
         
-        int* As = tiles;
-        int* Bs = tiles + (block_dim * block_dim); // Offset for B tile in shared memory
+        int* As = reinterpret_cast<int*>(tiles);
+        int* Bs = As + (block_dim * block_dim); // Offset for B tile in shared memory
         
         for (int a = aBegin, b = bBegin; a <= aEnd; a += aStep, b += bStep) {
             
@@ -124,10 +124,10 @@ __global__ void matmul_kernel_2(const float* A, const float* B, float* C, int N,
         
         float Csub = 0; // Accumulator for the result of the tile multiplication
         
-        extern __shared__ float tiles[];
+        extern __shared__ char tiles[];
     
-        float* As = tiles;
-        float* Bs = tiles + (block_dim * block_dim); // Offset for B tile in shared memory
+        float* As = reinterpret_cast<float*>(tiles);
+        float* Bs = As + (block_dim * block_dim); // Offset for B tile in shared memory
         
         
         for (int a = aBegin, b = bBegin; a <= aEnd; a += aStep, b += bStep) {
@@ -190,10 +190,10 @@ __global__ void matmul_kernel_3(const double* A, const double* B, double* C, int
     
         double Csub = 0;
     
-        extern __shared__ double tiles[];
+        extern __shared__ char tiles[];
         
-        double* As = tiles;
-        double* Bs = tiles + (block_dim * block_dim); // Offset for B tile in shared memory
+        double* As = reinterpret_cast<double*>(tiles);
+        double* Bs = As + (block_dim * block_dim); // Offset for B tile in shared memory
     
         for (int a = aBegin, b = bBegin; a <= aEnd; a += aStep, b += bStep) {
         
