@@ -20,7 +20,7 @@ nvcc task1.cu matmul.cu -Xcompiler -O3 -Xcompiler -Wall -Xptxas -O3 -std c++17 -
 > task1_timing_b.txt
 printf 'block_dim,int_ms,float_ms,double_ms\n' > task1_timing_b.csv
 
-for block_dim in 2 4 8 16 32; do
+for block_dim in 4 8 16 32; do
     output=$(./task1 16384 "$block_dim")
     output_lines=("${(@f)output}")
 

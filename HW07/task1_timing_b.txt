@@ -1,0 +1,4 @@
+block_dim=4: int=43759.5 ms, float=43844.2 ms, double=59928.2 ms
+block_dim=8: int=11002.3 ms, float=11188.3 ms, double=23852.9 ms
+block_dim=16: int=7442.19 ms, float=7574.92 ms, double=21299.6 ms
+block_dim=32: int=8716.92 ms, float=8715.4 ms, double=24364.5 ms
