@@ -71,53 +71,31 @@ __host__ void reduce(float **input, float **output, unsigned int N,
         throw std::invalid_argument("threads_per_block must be greater than zero");
     }
 
-    const unsigned int first_blocks = blocks_for(N, threads_per_block);
-    const bool aliases = *input == *output;
-    float *scratch = nullptr;
+    float *current = *input;
+    unsigned int current_count = N;
+    float *destination = *output;
 
-    try {
-        if (first_blocks > 1 || aliases) {
-            check_cuda(cudaMalloc(&scratch,
-                                  static_cast<size_t>(first_blocks) *
-                                      sizeof(float)),
-                       "cudaMalloc");
+    while (current_count > 1) {
+        const unsigned int blocks =
+            blocks_for(current_count, threads_per_block);
+        reduce_kernel<<<blocks, threads_per_block,
+                        static_cast<size_t>(threads_per_block) *
+                            sizeof(float)>>>(
+            current, destination, current_count);
+        check_cuda(cudaGetLastError(), "reduce_kernel launch");
+
+        current = destination;
+        current_count = blocks;
+        if (current_count > 1) {
+            destination = (current == *output) ? *input : *output;
         }
-
-        float *current = *input;
-        unsigned int current_count = N;
-        float *destination = aliases ? scratch : *output;
-
-        while (current_count > 1) {
-            const unsigned int blocks =
-                blocks_for(current_count, threads_per_block);
-            reduce_kernel<<<blocks, threads_per_block,
-                            static_cast<size_t>(threads_per_block) *
-                                sizeof(float)>>>(
-                current, destination, current_count);
-            check_cuda(cudaGetLastError(), "reduce_kernel launch");
-
-            current = destination;
-            current_count = blocks;
-            if (current_count > 1) {
-                destination = (current == *output) ? scratch : *output;
-            }
-        }
-
-        if (current != *input) {
-            check_cuda(cudaMemcpyAsync(*input, current, sizeof(float),
-                                       cudaMemcpyDeviceToDevice),
-                       "cudaMemcpyAsync");
-        }
-
-        if (scratch != nullptr) {
-            check_cuda(cudaFree(scratch), "cudaFree");
-            scratch = nullptr;
-        }
-        check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize");
-    } catch (...) {
-        if (scratch != nullptr) {
-            cudaFree(scratch);
-        }
-        throw;
     }
+
+    if (current != *input) {
+        check_cuda(cudaMemcpyAsync(*input, current, sizeof(float),
+                                   cudaMemcpyDeviceToDevice),
+                   "cudaMemcpyAsync");
+    }
+
+    check_cuda(cudaDeviceSynchronize(), "cudaDeviceSynchronize");
 }
