@@ -5,7 +5,7 @@
 
 int main(int argc, char** argv){
 
-    if (argc < 2){
+    if (argc < 3){
         std::cout << "Usage: " << argv[0] << " <n> <threads_per_block>" << std::endl;
 	    return 1;
     }
@@ -27,7 +27,13 @@ int main(int argc, char** argv){
         return 1;
     }   
 
-    err = cudaMalloc((void**)&d_output_array, n * sizeof(float));
+    const unsigned long long elements_per_block =
+        2ULL * static_cast<unsigned long long>(threads_per_block);
+    unsigned int output_array_size = static_cast<unsigned int>(
+        (static_cast<unsigned long long>(n) + elements_per_block - 1) /
+        elements_per_block);
+    
+    err = cudaMalloc((void**)&d_output_array, output_array_size * sizeof(float));
     if (err != cudaSuccess) {
         std::cerr << "Error allocating device memory for output array: " << cudaGetErrorString(err) << std::endl;
         return 1;
