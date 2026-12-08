@@ -22,7 +22,7 @@ printf 'n,runtime_ms\n' > task2_timing.csv
 
 for exponent in {10..30}; do
     n=$((2 ** exponent))
-    output=$(./task2 "$n" 1024)
+    output=$(./task2 "$n" 512)
     output_lines=("${(@f)output}")
 
     if (( ${#output_lines} != 2 )); then
@@ -36,6 +36,6 @@ for exponent in {10..30}; do
         exit 1
     fi
 
-    printf '%s,%s\n' "$n" "$runtime_ms" >> task2_timing.csv
-    printf 'n=%s: %s ms\n' "$n" "$runtime_ms" >> task2_timing.txt
+    printf '%s,%s\n' "2^$exponent" "$runtime_ms" >> task2_timing.csv
+    printf 'n=%s: %s ms\n' "2^$exponent" "$runtime_ms" >> task2_timing.txt
 done
